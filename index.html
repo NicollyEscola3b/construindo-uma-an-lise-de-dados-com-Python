@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Análise Exploratória de Dados — Aula</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">AE</div>
+      <div>
+        <h1>Análise Exploratória de Dados </h1>
+        <p class="lead"> ESSE TRABALHO FOI FEITO PELA NICOLLY B CONDOL 3B! </p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <nav class="card">
+        <h3>Seções</h3>
+        <div class="lesson-list">
+          <button class="lesson-btn active" data-section="intro">Introdução</button>
+          <button class="lesson-btn" data-section="tema">Escolha da temática</button>
+          <button class="lesson-btn" data-section="forms">Coleta: Google Forms</button>
+          <button class="lesson-btn" data-section="planilhas">Publicar no Google Planilhas</button>
+          <button class="lesson-btn" data-section="colab">Análise no Google Colab</button>
+          <button class="lesson-btn" data-section="final">Considerações Finais</button>
+        </div>
+      </nav>
+
+      <main class="card" id="main">
+        <section id="intro" class="content visible">
+          <h2>O que é Análise Exploratória de Dados</h2>
+          <p>É o processo de observar, entender e resumir dados para descobrir padrões, tendências e relações. Serve para entender o comportamento de variáveis antes de construir modelos ou tomar decisões.</p>
+        </section>
+
+        <section id="tema" class="content">
+          <h2>Escolha da temática</h2>
+          <p>Exemplo: investigar se praticar exercícios físicos altera o sono, alimentação e tempo de tela. Evite perguntas identificáveis para manter privacidade.</p>
+        </section>
+
+        <section id="forms" class="content">
+          <h2>Coleta de dados — Google Forms</h2>
+          <p>Crie um formulário, defina o título, adicione perguntas curtas, torne-as obrigatórias e compartilhe o link. Não colete e-mails se quiser anonimato.</p>
+        </section>
+
+        <section id="planilhas" class="content">
+          <h2>Publicar na web — Google Planilhas</h2>
+          <p>Abra as respostas → clique em Planilhas → Arquivo → Compartilhar → Publicar na web → selecione CSV → copie o link e use no Colab com <code>pd.read_csv()</code>.</p>
+        </section>
+
+        <section id="colab" class="content">
+          <h2>Análise no Google Colab</h2>
+          <p>Importe o Pandas e leia o CSV:</p>
+          <pre><code>import pandas as pd
+dados = pd.read_csv("URL_DO_SEU_CSV")
+dados.head()</code></pre>
+          <p>Depois, use <code>dados.describe()</code> e <code>dados.hist()</code> para visualizar e entender os dados coletados.</p>
+        </section>
+
+        <section id="final" class="content">
+          <h2>Considerações finais</h2>
+          <p>Resuma os resultados, comente os padrões encontrados e pense em melhorias para pesquisas futuras.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.lesson-btn');
+    const sections = document.querySelectorAll('.content');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const id = btn.dataset.section;
+
+        sections.forEach(sec => {
+          sec.classList.remove('visible');
+          if (sec.id === id) sec.classList.add('visible');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
